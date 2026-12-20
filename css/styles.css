@@ -1,0 +1,265 @@
+/* =========================
+   COLOUR VARIABLES
+========================= */
+
+:root {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent: #7dd3fc;
+  --border: #334155;
+}
+
+body.light-mode {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0369a1;
+  --border: #cbd5e1;
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* =========================
+   LINKS AND BUTTONS
+========================= */
+
+a {
+  color: var(--accent);
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--background);
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+.site-header {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links a,
+#theme-toggle {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+#theme-toggle {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  background-color: var(--surface);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  padding-block: 80px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  margin: 16px 0 24px;
+}
+
+.hero p {
+  max-width: 680px;
+}
+
+.hero .eyebrow {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* =========================
+   PROJECT GRID
+========================= */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* =========================
+   TAGS AND LINK GROUPS
+========================= */
+
+.tags,
+.project-links,
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tags {
+  list-style: none;
+  padding: 0;
+}
+
+.tags li {
+  background-color: var(--surface);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE STYLES
+========================= */
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+}
